@@ -73,7 +73,7 @@ extension HttpExtension on http.Client {
 
     try {
       await completer.future;
-      return send(request).then(http.Response.fromStream);
+      return await send(request).then(http.Response.fromStream);
     } catch (e) {
       await subscription.cancel();
       rethrow;
