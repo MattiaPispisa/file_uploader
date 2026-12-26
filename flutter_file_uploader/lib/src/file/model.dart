@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:en_file_uploader/en_file_uploader.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 
 /// {@template file_upload_controller_model}
@@ -24,21 +24,18 @@ class FileUploadControllerModel with ChangeNotifier {
   ///
   /// **Constructor**
   ///
-  /// [startOnInit] to run the upload immediately
+  /// `startOnInit` to run the upload immediately
   ///
   /// [progress] to set the initial progress
   ///
   /// [status] to set the initial status
   FileUploadControllerModel({
-    required FileUploaderRef ref,
-    bool startOnInit = true,
+    required this._ref,
+    this._startOnInit = true,
     double progress = 0,
-    FileUploadStatus status = FileUploadStatus.waiting,
-  })  : _ref = ref,
-        _startOnInit = startOnInit,
-        _progress = progress.clamp(0, 1),
-        _transformationProgress = 0,
-        _status = status {
+    this._status = FileUploadStatus.waiting,
+  }) : _progress = progress.clamp(0, 1),
+       _transformationProgress = 0 {
     _startup();
   }
 

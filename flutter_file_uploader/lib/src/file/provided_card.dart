@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// {@template provided_file_card}
 /// Apply [FileUploadControllerProvider] and [FileUploadControllerConsumer] to

@@ -32,11 +32,10 @@ class FileUploaderRef {
   ///
   /// **Constructor**
   FileUploaderRef({
-    required FileUploadController controller,
-    required void Function(FileUploadResult file) onUpload,
+    required this._controller,
+    required this._onUpload,
     required this.onRemoved,
-  })  : _controller = controller,
-        _onUpload = onUpload;
+  });
 
   final FileUploadController _controller;
   final void Function(FileUploadResult file) _onUpload;

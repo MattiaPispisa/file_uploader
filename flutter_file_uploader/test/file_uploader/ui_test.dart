@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:en_file_uploader/en_file_uploader.dart';
 import 'package:file_uploader_utils/file_uploader_utils.dart' as utils;
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -19,7 +19,7 @@ void main() {
         'should build correctly',
         (tester) async {
           final robot = FileUploaderRobot(tester: tester);
-          await robot.pumpFileUploader(builder: (_, __) => const SizedBox());
+          await robot.pumpFileUploader(builder: (_, _) => const SizedBox());
         },
       );
 
@@ -30,7 +30,7 @@ void main() {
           final file = utils.createFile();
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async => [file],
           );
@@ -50,7 +50,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               await completer.future;
@@ -82,7 +82,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             limit: 1,
             onPressedAddFiles: () async {
@@ -105,7 +105,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             limit: 1,
             hideOnLimit: true,
@@ -129,7 +129,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               await completer.future;
@@ -161,7 +161,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               return [file];
@@ -184,7 +184,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             model: FileUploaderModel(
               onFileAdded: (file) async => handler,
               onPressedAddFiles: () async {
@@ -213,7 +213,7 @@ void main() {
           completer = Completer<bool>();
 
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             model: FileUploaderModel(
               onFileAdded: (file) async => handler,
               onPressedAddFiles: () async {
@@ -242,7 +242,7 @@ void main() {
           completer = Completer<bool>();
 
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               await completer.future;
@@ -267,7 +267,7 @@ void main() {
           completer = Completer<bool>();
 
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             model: FileUploaderModel(
               onFileAdded: (file) async => handler,
               onPressedAddFiles: () async {
@@ -303,7 +303,7 @@ void main() {
 
           final robot = FileUploaderRobot(tester: tester);
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               return [file];
@@ -314,7 +314,7 @@ void main() {
           robot.expectNoDraggedItemWidget();
 
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               return [file];
@@ -326,7 +326,7 @@ void main() {
           robot.expectDraggedItemWidget();
 
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               return [file];
@@ -338,7 +338,7 @@ void main() {
           robot.expectDraggedItemWidget(left: 0, top: 0);
 
           await robot.pumpFileUploader(
-            builder: (_, __) => const SizedBox(),
+            builder: (_, _) => const SizedBox(),
             onFileAdded: (file) async => handler,
             onPressedAddFiles: () async {
               return [file];

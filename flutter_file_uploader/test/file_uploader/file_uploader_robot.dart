@@ -1,12 +1,12 @@
 import 'package:en_file_uploader/en_file_uploader.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FileUploaderRobot {
   const FileUploaderRobot({
-    required WidgetTester tester,
-  }) : _tester = tester;
+    required this._tester,
+  });
 
   final WidgetTester _tester;
 

@@ -1,9 +1,9 @@
 import 'dart:async';
 
 import 'package:en_file_uploader/en_file_uploader.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_file_uploader/src/_constants.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mobkit_dashed_border/mobkit_dashed_border.dart' as mobkit;
 import 'package:provider/provider.dart';
 
@@ -107,19 +107,19 @@ class FileUploader extends StatelessWidget {
     this.onPressedAddFiles,
     this.model,
   }) : assert(
-          model == null ||
-              (onFileAdded == null &&
-                  onPressedAddFiles == null &&
-                  onFileUploaded == null &&
-                  onFileRemoved == null &&
-                  logger == null &&
-                  limit == null &&
-                  transformers == null),
-          'FileUploader: You cannot provide both a `model` and individual '
-          'model properties (limit, logger, callbacks, etc.).\n'
-          'If you are providing a model, you must pass these properties '
-          'directly to the FileUploaderModel (model) constructor instead.',
-        );
+         model == null ||
+             (onFileAdded == null &&
+                 onPressedAddFiles == null &&
+                 onFileUploaded == null &&
+                 onFileRemoved == null &&
+                 logger == null &&
+                 limit == null &&
+                 transformers == null),
+         'FileUploader: You cannot provide both a `model` and individual '
+         'model properties (limit, logger, callbacks, etc.).\n'
+         'If you are providing a model, you must pass these properties '
+         'directly to the FileUploaderModel (model) constructor instead.',
+       );
 
   /// height of the button
   final double height;
@@ -152,7 +152,8 @@ class FileUploader extends StatelessWidget {
   final Widget Function(
     BuildContext context,
     dynamic errorOnFiles,
-  )? errorBuilder;
+  )?
+  errorBuilder;
 
   /// child of [FileUploader] under processing
   ///
@@ -162,7 +163,8 @@ class FileUploader extends StatelessWidget {
   /// to interact with [FileUploaderModel].
   final Widget Function(
     BuildContext context,
-  )? loadingBuilder;
+  )?
+  loadingBuilder;
 
   /// color of loading progress indicator when [loadingBuilder] is null
   /// and default loading is used
@@ -291,7 +293,7 @@ class _Button extends StatefulWidget {
   final BorderRadiusGeometry? borderRadius;
   final Widget Function(BuildContext context)? loadingBuilder;
   final Widget Function(BuildContext context, dynamic errorOnFiles)?
-      errorBuilder;
+  errorBuilder;
   final Widget? placeholder;
   final bool? hideOnLimit;
   final Color? color;
@@ -356,10 +358,11 @@ class _ButtonState extends State<_Button> with SingleTickerProviderStateMixin {
         final dynamicColor = widget.isDragging
             ? baseColor
             : (model.reachedLimit
-                ? baseColor.withValues(alpha: 0.3)
-                : baseColor);
+                  ? baseColor.withValues(alpha: 0.3)
+                  : baseColor);
 
-        final border = widget.border ??
+        final border =
+            widget.border ??
             mobkit.DashedBorder.all(
               dashLength: 10,
               color: dynamicColor,
@@ -470,7 +473,8 @@ class _ButtonState extends State<_Button> with SingleTickerProviderStateMixin {
     if (model.errorOnFiles != null) {
       return _Error(
         key: const ValueKey('file_uploader_error'),
-        error: widget.errorBuilder?.call(context, model.errorOnFiles) ??
+        error:
+            widget.errorBuilder?.call(context, model.errorOnFiles) ??
             const SizedBox(),
       );
     }

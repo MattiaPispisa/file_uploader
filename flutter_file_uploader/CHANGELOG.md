@@ -1,3 +1,9 @@
+## [3.0.0] - 2026-12-26
+
+### Changed
+
+- **Breaking**, migrated from `package:flutter/material.dart`, deprecated by Flutter, to [`package:material_ui`](https://pub.dev/packages/material_ui), which requires Flutter `3.47.0` and Dart `3.13.0`. See the [migration guide](https://pub.dev/packages/material_ui#migrating-existing-code-to-this-package) or keep using version `2.2.0` if you can't update yet.
+
 ## [2.2.0] - 2026-05-23
 
 ### Added

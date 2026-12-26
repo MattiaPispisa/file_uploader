@@ -25,16 +25,16 @@ class FileUploadControllerModelRobot {
 
     Future<FileUploadResult> defaultOnUpload(Invocation invocation) {
       final onProgressCallback =
-          invocation.namedArguments[const Symbol('onProgress')] as void
-              Function(int, int)?;
+          invocation.namedArguments[const Symbol('onProgress')]
+              as void Function(int, int)?;
       onProgressCallback?.call(100, 100);
       return Future.value(result);
     }
 
     Future<FileUploadResult> defaultOnRetry(Invocation invocation) {
       final onProgressCallback =
-          invocation.namedArguments[const Symbol('onProgress')] as void
-              Function(int, int)?;
+          invocation.namedArguments[const Symbol('onProgress')]
+              as void Function(int, int)?;
       onProgressCallback?.call(100, 100);
       return Future.value(result);
     }
