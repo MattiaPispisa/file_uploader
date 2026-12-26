@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader_example/l10n/arb/app_localizations.dart';
 import 'package:flutter_file_uploader_example/l10n/l10n.dart';
 import 'package:flutter_file_uploader_example/settings/model.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class SettingsConsumer extends StatelessWidget {

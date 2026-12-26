@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader_example/settings/model.dart';
 import 'package:flutter_file_uploader_example/settings/read.dart';
+import 'package:material_ui/material_ui.dart';
 
 class ViewLayout extends StatelessWidget {
   const ViewLayout({
