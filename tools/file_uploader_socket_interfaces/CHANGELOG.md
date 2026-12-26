@@ -1,3 +1,9 @@
+## [2.0.1] - 2026-12-26
+
+### Changed
+
+- chore: simplified export paths
+
 ## [2.0.0] - 2026-05-19
 
 ### Added

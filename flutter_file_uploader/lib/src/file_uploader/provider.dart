@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:provider/provider.dart';
 
@@ -20,7 +20,8 @@ class FileUploaderSelector<T> extends StatelessWidget {
   final T Function(
     BuildContext context,
     FileUploaderModel model,
-  ) selector;
+  )
+  selector;
 
   /// Callback executed on every change of [T].
   ///
@@ -30,7 +31,8 @@ class FileUploaderSelector<T> extends StatelessWidget {
     BuildContext context,
     T value,
     Widget? child,
-  ) builder;
+  )
+  builder;
 
   /// Widget not effected from [Selector]
   final Widget? child;
@@ -64,7 +66,8 @@ class FileUploaderConsumer extends StatelessWidget {
     BuildContext context,
     FileUploaderModel model,
     Widget? child,
-  ) builder;
+  )
+  builder;
 
   /// Widget not effected from [Consumer]
   final Widget? child;

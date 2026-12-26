@@ -1,5 +1,5 @@
 import 'package:en_file_uploader/en_file_uploader.dart';
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 
 /// {@template file_uploader_model}
@@ -10,23 +10,17 @@ class FileUploaderModel with ChangeNotifier {
   ///
   /// **Constructor**
   FileUploaderModel({
-    FileUploaderLogger? logger,
-    OnFileUploaded? onFileUploaded,
-    OnFileRemoved? onFileRemoved,
-    OnFileAdded? onFileAdded,
-    OnPressedAddFilesCallback? onPressedAddFiles,
+    this._logger,
+    this._onFileUploaded,
+    this._onFileRemoved,
+    this._onFileAdded,
+    this._onPressedAddFiles,
     this.limit,
-    List<FileTransformer>? transformers,
-  })  : _processingFiles = false,
-        _controllers = List<FileUploadController>.unmodifiable([]),
-        _logger = logger,
-        _filesUploaded = {},
-        _errorOnFiles = null,
-        _onFileUploaded = onFileUploaded,
-        _onFileRemoved = onFileRemoved,
-        _transformers = transformers,
-        _onFileAdded = onFileAdded,
-        _onPressedAddFiles = onPressedAddFiles;
+    this._transformers,
+  }) : _processingFiles = false,
+       _controllers = List<FileUploadController>.unmodifiable([]),
+       _filesUploaded = {},
+       _errorOnFiles = null;
 
   bool _processingFiles;
 
@@ -103,7 +97,7 @@ class FileUploaderModel with ChangeNotifier {
       try {
         _setProcessing();
 
-        final files = await _onPressedAddFiles!();
+        final files = await _onPressedAddFiles();
 
         await _processFiles(files);
       } catch (e, stackTrace) {

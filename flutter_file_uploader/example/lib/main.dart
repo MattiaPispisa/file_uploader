@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader_example/examples/examples.dart';
 import 'package:flutter_file_uploader_example/l10n/arb/app_localizations.dart';
 import 'package:flutter_file_uploader_example/settings/model.dart';
 import 'package:flutter_file_uploader_example/settings/ui.dart';
 import 'package:flutter_file_uploader_example/utils.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -37,7 +37,10 @@ class App extends StatelessWidget {
               ),
               useMaterial3: true,
             ),
-            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
             supportedLocales: AppLocalizations.supportedLocales,
             routes: {'/': (_) => ShowCase(), ..._routes},
           );

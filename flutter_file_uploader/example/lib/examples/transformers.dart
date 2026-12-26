@@ -1,11 +1,11 @@
 import 'package:file_uploader_utils/file_uploader_utils.dart' as utils;
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_file_uploader_example/common/banner.dart';
 import 'package:flutter_file_uploader_example/common/view_layout.dart';
 import 'package:flutter_file_uploader_example/handlers/handlers.dart';
 import 'package:flutter_file_uploader_example/l10n/l10n.dart';
 import 'package:flutter_file_uploader_example/transformers/transformers.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// [FileUploader] with multiple transformers.
 class TransformersFilesUpload extends StatelessWidget {

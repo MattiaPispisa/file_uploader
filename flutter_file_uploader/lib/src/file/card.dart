@@ -1,8 +1,9 @@
 import 'dart:async';
+
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_file_uploader/src/_constants.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _kAnimationDuration = Duration(milliseconds: 300);
 const _kDisabledOpacity = 0.75;

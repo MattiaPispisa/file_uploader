@@ -1,14 +1,14 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 1. construct [FileCardRobot]
 /// 2. pump widget: [FileCardRobot.pumpFileCard]
 /// 3. tests
 class FileCardRobot {
   const FileCardRobot({
-    required WidgetTester tester,
-  }) : _tester = tester;
+    required this._tester,
+  });
 
   final WidgetTester _tester;
 
@@ -71,8 +71,9 @@ class FileCardRobot {
   }
 
   void expectTransformingProgress(double progress) {
-    final progressWidgetFinder =
-        find.byKey(const ValueKey('transforming_indicator_progress'));
+    final progressWidgetFinder = find.byKey(
+      const ValueKey('transforming_indicator_progress'),
+    );
     final progressIndicatorFinder = find.descendant(
       of: progressWidgetFinder,
       matching: find.byType(CircularProgressIndicator),
@@ -81,8 +82,11 @@ class FileCardRobot {
     final progressIndicator = _tester.widget(progressIndicatorFinder);
     expect(
       progressIndicator,
-      isA<CircularProgressIndicator>()
-          .having((i) => i.value, 'value', progress),
+      isA<CircularProgressIndicator>().having(
+        (i) => i.value,
+        'value',
+        progress,
+      ),
     );
   }
 
@@ -91,8 +95,9 @@ class FileCardRobot {
   }
 
   void expectProgress(double progress) {
-    final progressWidgetFinder =
-        find.byKey(const ValueKey('_file_card_progress'));
+    final progressWidgetFinder = find.byKey(
+      const ValueKey('_file_card_progress'),
+    );
     final progressIndicatorFinder = find.descendant(
       of: progressWidgetFinder,
       matching: find.byType(LinearProgressIndicator),

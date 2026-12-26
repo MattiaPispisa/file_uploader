@@ -1,4 +1,4 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -51,7 +51,7 @@ void main() {
                 startOnInit: false,
                 child: FileUploadControllerSelector<double>(
                   selector: (_, model) => model.progress,
-                  builder: (_, progress, __) => Text(progress.toString()),
+                  builder: (_, progress, _) => Text(progress.toString()),
                 ),
               ),
             ),
@@ -69,7 +69,7 @@ void main() {
                 ref: MockFileUploaderRef(),
                 startOnInit: false,
                 child: FileUploadControllerConsumer(
-                  builder: (_, model, __) => Text(model.progress.toString()),
+                  builder: (_, model, _) => Text(model.progress.toString()),
                 ),
               ),
             ),

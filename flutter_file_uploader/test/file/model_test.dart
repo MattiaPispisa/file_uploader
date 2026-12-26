@@ -151,8 +151,9 @@ void main() {
               onTp?.call(0.5);
               onTp?.call(1);
               transformationDone.complete();
-              final onProg = inv.namedArguments[const Symbol('onProgress')]
-                  as void Function(int, int)?;
+              final onProg =
+                  inv.namedArguments[const Symbol('onProgress')]
+                      as void Function(int, int)?;
               await Future<void>.delayed(const Duration(milliseconds: 10));
               onProg?.call(100, 100);
               return uploadResult;

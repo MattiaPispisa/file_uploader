@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_file_uploader/flutter_file_uploader.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'file_card_robot.dart';
 
@@ -78,8 +78,9 @@ void main() {
         robot.expectTransformingProgress(0.5);
       });
 
-      testWidgets('should update transforming progress indicator',
-          (tester) async {
+      testWidgets('should update transforming progress indicator', (
+        tester,
+      ) async {
         final robot = FileCardRobot(tester: tester);
         await robot.pumpFileCard(
           status: FileUploadStatus.transforming,

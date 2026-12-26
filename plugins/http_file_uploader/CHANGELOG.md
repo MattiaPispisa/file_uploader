@@ -1,3 +1,10 @@
+## [4.0.2] - 2026-12-26
+
+### Fixed
+
+- await the response inside `try` when using a `StreamedRequest`
+- compatibility with dependency constraint lower bounds: `http` minimum version is now `1.1.0`
+
 ## [4.0.1] - 2026-05-23
 
 ### Fixed

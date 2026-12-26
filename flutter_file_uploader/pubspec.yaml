@@ -1,18 +1,19 @@
 name: flutter_file_uploader
 description: Flutter widgets that simplify the creation and use of the en_file_uploader library. They include both the UI and business logic for file management.
-version: 2.2.0
+version: 3.0.0
 topics: [file, upload, widgets, en-file-uploader]
 homepage: https://mattiapispisa.github.io/
 repository: https://github.com/MattiaPispisa/file_uploader/tree/main/flutter_file_uploader
 
 environment:
-  sdk: ">=3.0.0 <4.0.0"
-  flutter: ">=3.10.0"
+  sdk: ^3.13.0
+  flutter: ">=3.47.0"
 
 dependencies:
   en_file_uploader: ^3.1.0
   flutter:
     sdk: flutter
+  material_ui: ^1.0.0
   mobkit_dashed_border: ^0.0.6
   provider: ^6.0.0
 
